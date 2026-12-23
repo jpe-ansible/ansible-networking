@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/jpe-ansible/ansible-networking/compare/v0.2.0...v0.2.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* follow the floating tag of the platform collection ([#5](https://github.com/jpe-ansible/ansible-networking/issues/5)) ([294b41c](https://github.com/jpe-ansible/ansible-networking/commit/294b41c1e9cfe3911e5df86406ecf0f560e18f9f))
+
 ## [0.2.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.1.0...v0.2.0) (2026-12-23)
 
 
