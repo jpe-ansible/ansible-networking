@@ -9,7 +9,7 @@ collections:
   # The haproxy, traefik and keepalived roles.
   - name: https://github.com/jpe-ansible/ansible-collection-platform.git
     type: git
-    version: v0.7.2
+    version: v0
 
   # Shared inventory resolution uses S3 and secret-store lookups.
   - name: amazon.aws
