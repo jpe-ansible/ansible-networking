@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/jpe-ansible/ansible-networking/compare/v0.2.1...v0.2.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **inventory:** read the web routes of the business applications ([#8](https://github.com/jpe-ansible/ansible-networking/issues/8)) ([b300e4d](https://github.com/jpe-ansible/ansible-networking/commit/b300e4de1d75e680f18751b9a218560bd3ee80e4))
+
 ## [0.2.1](https://github.com/jpe-ansible/ansible-networking/compare/v0.2.0...v0.2.1) (2026-12-23)
 
 
