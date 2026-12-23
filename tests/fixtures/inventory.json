@@ -1,7 +1,11 @@
 {
   "domain": "example.test",
   "nodes": { "node-a": { "role": "node-a" } },
-  "constants": { "service_ports": { "splunk_hec": 8088 }, "syslog_ports": {} },
+  "constants": {
+    "service_ports": { "splunk_hec": 8088 },
+    "syslog_ports": {},
+    "serving": { "host": "model-host", "ip": "192.0.2.40" }
+  },
   "ingress_vip": "192.0.2.20",
   "ingress_hosts": ["192.0.2.21", "192.0.2.22"],
   "containers": {
@@ -10,6 +14,9 @@
     "stream-a": { "vmid": 103, "node": "node-a", "ip": "192.0.2.13", "tags": ["cribl", "stream"] },
     "web-a": { "vmid": 105, "node": "node-a", "ip": "192.0.2.21", "tags": ["traefik", "ingress"] },
     "web-b": { "vmid": 106, "node": "node-a", "ip": "192.0.2.22", "tags": ["traefik", "ingress"] },
-    "unrelated": { "vmid": 104, "node": "node-a", "ip": "192.0.2.14", "tags": ["cribl"] }
+    "unrelated": { "vmid": 104, "node": "node-a", "ip": "192.0.2.14", "hostname": "unrelated", "tags": ["cribl"] },
+    "leased": { "vmid": 109, "node": "node-a", "ip": "leased.guest.test", "hostname": "leased", "tags": [] },
+    "name-a": { "vmid": 107, "node": "node-a", "ip": "192.0.2.31", "hostname": "name-a", "tags": ["dns"] },
+    "name-b": { "vmid": 108, "node": "node-a", "ip": "192.0.2.32", "hostname": "name-b", "tags": ["dns"] }
   }
 }

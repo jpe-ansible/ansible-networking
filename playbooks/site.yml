@@ -36,3 +36,28 @@
       ansible.builtin.wait_for:
         port: 443
         timeout: 60
+
+- name: Install the Technitium DNS server
+  hosts: technitium_dns_group
+  serial: 1
+  max_fail_percentage: 0
+  become: true
+  gather_facts: false
+  tags:
+    - technitium_install
+    - technitium_dns
+    - dns
+
+  roles:
+    - role: jacobpevans.platform.technitium_install
+
+# Both servers in one batch: the secondary reads what the primary reports.
+- name: Configure the DNS zone, its records and the forwarders
+  hosts: technitium_dns_group
+  gather_facts: false
+  tags:
+    - technitium_dns
+    - dns
+
+  roles:
+    - role: jacobpevans.platform.technitium_dns
