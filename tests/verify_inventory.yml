@@ -1,0 +1,28 @@
+---
+# The loader gives the haproxy play its host, its backends and its port.
+#
+# Run (CI does): TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" \
+#   ansible-playbook tests/verify_inventory.yml
+
+- name: Load the sample inventory
+  ansible.builtin.import_playbook: ../inventory/load_tofu.yml
+
+- name: Verify the hosts of each group
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Require one host per group and the backend address
+      ansible.builtin.assert:
+        that:
+          - groups.haproxy_group == ['proxy-a']
+          - groups.cribl_edge == ['edge-a']
+          - groups.cribl_stream_group == ['stream-a']
+          - hostvars['edge-a'].container_ip == '192.0.2.12'
+
+- name: Verify the values the haproxy role reads
+  hosts: haproxy_group
+  gather_facts: false
+  tasks:
+    - name: Require the port of the HTTP event input
+      ansible.builtin.assert:
+        that: cribl_hec_input_port | int == 8088

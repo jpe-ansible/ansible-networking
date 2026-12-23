@@ -1,0 +1,11 @@
+{
+  "domain": "example.test",
+  "nodes": { "node-a": { "role": "node-a" } },
+  "constants": { "service_ports": { "splunk_hec": 8088 }, "syslog_ports": {} },
+  "containers": {
+    "proxy-a": { "vmid": 101, "node": "node-a", "ip": "192.0.2.11", "tags": ["haproxy", "pipeline"] },
+    "edge-a": { "vmid": 102, "node": "node-a", "ip": "192.0.2.12", "tags": ["cribl", "edge"] },
+    "stream-a": { "vmid": 103, "node": "node-a", "ip": "192.0.2.13", "tags": ["cribl", "stream"] },
+    "unrelated": { "vmid": 104, "node": "node-a", "ip": "192.0.2.14", "tags": ["cribl"] }
+  }
+}
