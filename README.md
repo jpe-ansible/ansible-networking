@@ -1,0 +1,51 @@
+# Ansible Networking
+
+This repository deploys the networking services of the homelab from the
+published infrastructure inventory. It holds playbooks, a thin inventory and our
+values. The roles come from pinned collections.
+
+| Service | Play | Hosts |
+| --- | --- | --- |
+| HAProxy and Nginx, the entry point for syslog and NetFlow | `playbooks/site.yml`, tag `haproxy` | `haproxy_group` |
+
+## Installation
+
+Install the pinned collections in the Nix development shell:
+
+```sh
+nix develop --command ansible-galaxy collection install -r requirements.yml -p .ansible/collections
+```
+
+## Usage
+
+Run the site playbook for one service:
+
+```sh
+nix develop --command ansible-playbook playbooks/site.yml --limit haproxy_group,localhost --check --diff
+```
+
+`inventory/load_tofu.yml` adds the hosts at the start of each run. The shared
+role `dryvist.homelab.inventory_resolve` picks each container's connection.
+
+## Adding a service
+
+1. Name its group and tags in `inventory/load_tofu.yml`.
+2. Add its play to `playbooks/site.yml` and its values to `inventory/group_vars/`.
+
+## Runtime environment variable names
+
+- `BAO_ADDR`
+- `BAO_CACERT`
+- `BAO_TOKEN`
+- `HAPROXY_STATS_PASSWORD`
+- `PROXMOX_SSH_KEY_PATH`
+- `TOFU_INVENTORY_PATH`
+- `TOFU_INVENTORY_S3_URI`
+
+## Validate
+
+```sh
+nix develop --command env TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" ansible-playbook tests/verify_inventory.yml
+nix develop --command ansible-playbook tests/template_render/verify/haproxy.yml -e render_tmp=/tmp
+nix develop --command pre-commit run --all-files
+```
