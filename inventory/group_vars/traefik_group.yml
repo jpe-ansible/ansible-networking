@@ -1,0 +1,7 @@
+---
+# The traefik and keepalived roles read the published inventory on their own host.
+tofu_data: "{{ hostvars['localhost']['tofu_data'] }}"
+
+# Routes the wall displays open without a login. Authelia applies the same list:
+# wall_kiosk_route_names in jpe-ansible/ansible-secrets-management. Both must agree.
+wall_kiosk_route_names: [wall, glance, homarr-v2, unifi-insights]

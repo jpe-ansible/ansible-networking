@@ -23,6 +23,7 @@
       vars:
         inventory_resolve_container_groups:
           haproxy_group: [haproxy]
+          traefik_group: [traefik]
           # HAProxy forwards to these; no play here changes them.
           cribl_edge: [cribl, edge]
           cribl_stream_group: [cribl, stream]
