@@ -1,0 +1,47 @@
+---
+# The DNS roles read the published inventory on their own host.
+tofu_data: "{{ hostvars['localhost']['tofu_data'] }}"
+
+# Each server is configured through its own API.
+technitium_dns_host: "{{ container_ip }}"
+
+# The machine that serves the large model: a full name from the environment, or
+# the host and address the inventory publishes. No fallback address: a wrong
+# one would be published as authoritative DNS. The role stops a run that names
+# a local host without an address.
+llm_large_serving_host: >-
+  {{ ((tofu_data.constants.serving | default({})).host | default('', true))
+     or (lookup('env', 'LLM_LARGE_RUNNER_HOST') | split('.') | first) }}
+llm_large_serving_ip: >-
+  {{ ((tofu_data.constants.serving | default({})).ip | default('', true))
+     or lookup('env', 'LLM_LARGE_RUNNER_IP') }}
+
+# The model router dials this neutral name; it leads to the machine's own name,
+# which its certificate covers and which stands one level above the guest zone.
+technitium_dns_extra_cname_records:
+  - name: llm-large
+    target: >-
+      {{ lookup('env', 'LLM_LARGE_RUNNER_HOST')
+         or (llm_large_serving_host ~ '.' ~ (technitium_dns_zone | split('.', 1) | last)) }}
+
+# Management controllers as `<node>=<address>` pairs. Their own default names
+# come from the hardware, so `idrac-<node>` is the name that says which node one
+# controls. An empty variable gives no records.
+technitium_dns_bmc_addresses: >-
+  {{ dict(lookup('env', 'PROXMOX_BMC_ADDRESSES') | default('', true)
+     | split(',') | map('trim') | reject('equalto', '')
+     | map('regex_replace', '\s*=\s*', '=') | map('split', '=') | list) }}
+
+# Cribl Stream containers with a fixed address also have a name one level above
+# the guest zone.
+technitium_dns_extra_a_records: >-
+  {%- set records = [{'name': llm_large_serving_host, 'ip': llm_large_serving_ip}] -%}
+  {%- for name in groups['cribl_stream_group'] | sort
+        if hostvars[name].container_ip is match('^\d{1,3}(\.\d{1,3}){3}$') -%}
+  {%- set _ = records.append({'name': name, 'ip': hostvars[name].container_ip,
+                              'zone': technitium_dns_apex_domain}) -%}
+  {%- endfor -%}
+  {%- for node, address in technitium_dns_bmc_addresses.items() -%}
+  {%- set _ = records.append({'name': 'idrac-' ~ node, 'ip': address}) -%}
+  {%- endfor -%}
+  {{ records }}
