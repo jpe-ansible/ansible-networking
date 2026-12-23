@@ -7,6 +7,7 @@ values. The roles come from pinned collections.
 | Service | Play | Hosts |
 | --- | --- | --- |
 | HAProxy and Nginx, the entry point for syslog and NetFlow | `playbooks/site.yml`, tag `haproxy` | `haproxy_group` |
+| Traefik, the HTTPS entrances, and keepalived, their shared address | `playbooks/site.yml`, tag `traefik` | `traefik_group`, one at a time |
 
 ## Installation
 
@@ -34,18 +35,27 @@ role `dryvist.homelab.inventory_resolve` picks each container's connection.
 
 ## Runtime environment variable names
 
+- `ACME_EMAIL`
+- `AWS_ACME_ACCESS_KEY_ID`
+- `AWS_ACME_SECRET_ACCESS_KEY`
+- `AWS_REGION`
 - `BAO_ADDR`
 - `BAO_CACERT`
 - `BAO_TOKEN`
 - `HAPROXY_STATS_PASSWORD`
+- `KEEPALIVED_AUTH_PASS`
 - `PROXMOX_SSH_KEY_PATH`
+- `PROXMOX_SUBDOMAIN`
+- `ROUTE53_ZONE_ID`
 - `TOFU_INVENTORY_PATH`
 - `TOFU_INVENTORY_S3_URI`
+- `WALL_KIOSK_CLIENTS`
 
 ## Validate
 
 ```sh
 nix develop --command env TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" ansible-playbook tests/verify_inventory.yml
 nix develop --command ansible-playbook tests/template_render/verify/haproxy.yml -e render_tmp=/tmp
+nix develop --command ansible-playbook tests/template_render/verify/traefik.yml -e render_tmp=/tmp
 nix develop --command pre-commit run --all-files
 ```

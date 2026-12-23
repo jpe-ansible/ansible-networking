@@ -2,10 +2,14 @@
   "domain": "example.test",
   "nodes": { "node-a": { "role": "node-a" } },
   "constants": { "service_ports": { "splunk_hec": 8088 }, "syslog_ports": {} },
+  "ingress_vip": "192.0.2.20",
+  "ingress_hosts": ["192.0.2.21", "192.0.2.22"],
   "containers": {
     "proxy-a": { "vmid": 101, "node": "node-a", "ip": "192.0.2.11", "tags": ["haproxy", "pipeline"] },
     "edge-a": { "vmid": 102, "node": "node-a", "ip": "192.0.2.12", "tags": ["cribl", "edge"] },
     "stream-a": { "vmid": 103, "node": "node-a", "ip": "192.0.2.13", "tags": ["cribl", "stream"] },
+    "web-a": { "vmid": 105, "node": "node-a", "ip": "192.0.2.21", "tags": ["traefik", "ingress"] },
+    "web-b": { "vmid": 106, "node": "node-a", "ip": "192.0.2.22", "tags": ["traefik", "ingress"] },
     "unrelated": { "vmid": 104, "node": "node-a", "ip": "192.0.2.14", "tags": ["cribl"] }
   }
 }

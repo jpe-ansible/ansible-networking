@@ -1,5 +1,5 @@
 ---
-# The loader gives the haproxy play its host, its backends and its port.
+# The loader gives each play its hosts and the values its roles read.
 #
 # Run (CI does): TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" \
 #   ansible-playbook tests/verify_inventory.yml
@@ -15,6 +15,7 @@
       ansible.builtin.assert:
         that:
           - groups.haproxy_group == ['proxy-a']
+          - groups.traefik_group == ['web-a', 'web-b']
           - groups.cribl_edge == ['edge-a']
           - groups.cribl_stream_group == ['stream-a']
           - hostvars['edge-a'].container_ip == '192.0.2.12'
@@ -26,3 +27,13 @@
     - name: Require the port of the HTTP event input
       ansible.builtin.assert:
         that: cribl_hec_input_port | int == 8088
+
+- name: Verify the values the keepalived role reads
+  hosts: traefik_group
+  gather_facts: false
+  tasks:
+    - name: Require the shared address and this entrance among its peers
+      ansible.builtin.assert:
+        that:
+          - tofu_data.ingress_vip == '192.0.2.20'
+          - container_ip in tofu_data.ingress_hosts

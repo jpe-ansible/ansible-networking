@@ -1,0 +1,3 @@
+---
+# The traefik and keepalived roles read the published inventory on their own host.
+tofu_data: "{{ hostvars['localhost']['tofu_data'] }}"

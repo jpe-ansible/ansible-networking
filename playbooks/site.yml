@@ -13,3 +13,26 @@
 
   roles:
     - role: jacobpevans.platform.haproxy
+
+# The standby entrance goes first. The active one follows only if the standby
+# finished and answers, so one entrance serves at any time.
+- name: Configure the Traefik HTTPS ingress and its shared address
+  hosts: traefik_group
+  order: reverse_sorted
+  serial: 1
+  max_fail_percentage: 0
+  become: true
+  tags:
+    - traefik
+    - keepalived
+    - ingress
+
+  roles:
+    - role: jacobpevans.platform.traefik
+    - role: jacobpevans.platform.keepalived
+
+  post_tasks:
+    - name: Require an answer on the HTTPS port
+      ansible.builtin.wait_for:
+        port: 443
+        timeout: 60

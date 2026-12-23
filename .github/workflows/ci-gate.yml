@@ -65,6 +65,11 @@ jobs:
           ansible-playbook tests/template_render/verify/haproxy.yml
           -e "render_tmp=$RUNNER_TEMP"
 
+      - name: Verify the rendered Traefik configuration
+        run: >-
+          ansible-playbook tests/template_render/verify/traefik.yml
+          -e "render_tmp=$RUNNER_TEMP"
+
   gate:
     name: Merge Gate
     needs: [ci, contracts]
