@@ -8,6 +8,7 @@ values. The roles come from collections.
 | --- | --- | --- |
 | HAProxy and Nginx, the entry point for syslog and NetFlow | `playbooks/site.yml`, tag `haproxy` | `haproxy_group` |
 | Traefik, the HTTPS entrances, and keepalived, their shared address | `playbooks/site.yml`, tag `traefik` | `traefik_group`, one at a time |
+| Technitium, the name service: servers, zone and records | `playbooks/site.yml`, tag `technitium_dns` | `technitium_dns_group` |
 
 ## Installation
 
@@ -44,9 +45,15 @@ role `dryvist.homelab.inventory_resolve` picks each container's connection.
 - `BAO_TOKEN`
 - `HAPROXY_STATS_PASSWORD`
 - `KEEPALIVED_AUTH_PASS`
+- `LLM_LARGE_RUNNER_HOST`
+- `LLM_LARGE_RUNNER_IP`
+- `PROXMOX_BMC_ADDRESSES`
+- `PROXMOX_IP_ADDRESSES`
 - `PROXMOX_SSH_KEY_PATH`
 - `PROXMOX_SUBDOMAIN`
 - `ROUTE53_ZONE_ID`
+- `TECHNITIUM_DNS_ADMIN_PASSWORD`
+- `TECHNITIUM_DNS_API_TOKEN`
 - `TOFU_INVENTORY_PATH`
 - `TOFU_INVENTORY_S3_URI`
 - `WALL_KIOSK_CLIENTS`

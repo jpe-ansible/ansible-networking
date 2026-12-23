@@ -18,6 +18,7 @@
           - groups.traefik_group == ['web-a', 'web-b']
           - groups.cribl_edge == ['edge-a']
           - groups.cribl_stream_group == ['stream-a']
+          - groups.technitium_dns_group == ['name-a', 'name-b']
           - hostvars['edge-a'].container_ip == '192.0.2.12'
 
 - name: Verify the values the haproxy role reads
@@ -38,3 +39,35 @@
           - tofu_data.ingress_vip == '192.0.2.20'
           - wall_kiosk_route_names | length > 0
           - container_ip in tofu_data.ingress_hosts
+
+- name: Verify the records the DNS role builds
+  hosts: technitium_dns_group
+  gather_facts: false
+  vars:
+    technitium_dns_apply: false
+    technitium_dns_zone: guests.example.test
+    technitium_dns_apex_domain: example.test
+    technitium_dns_bmc_addresses: {node-a: 192.0.2.50}
+  tasks:
+    - name: Build the records
+      ansible.builtin.include_role:
+        name: jacobpevans.platform.technitium_dns
+        tasks_from: main/build_records.yml
+
+    - name: Require every guest in the zone, although only the DNS servers are hosts of the play
+      ansible.builtin.assert:
+        that:
+          - "'unrelated' not in groups['all']"
+          - technitium_dns_a_records | map(attribute='name') | sort == ['name-a', 'name-b', 'unrelated']
+          - technitium_dns_dhcp_guest_fqdns == ['leased.guest.test']
+
+    - name: Require the names beside the guests
+      ansible.builtin.assert:
+        that:
+          - >-
+            technitium_dns_extra_a_records == [
+              {'name': 'model-host', 'ip': '192.0.2.40'},
+              {'name': 'stream-a', 'ip': '192.0.2.13', 'zone': 'example.test'},
+              {'name': 'idrac-node-a', 'ip': '192.0.2.50'}]
+          - >-
+            technitium_dns_extra_cname_records == [{'name': 'llm-large', 'target': 'model-host.example.test'}]

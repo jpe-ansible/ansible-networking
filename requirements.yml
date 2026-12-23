@@ -6,7 +6,7 @@ collections:
     type: git
     version: v5
 
-  # The haproxy, traefik and keepalived roles.
+  # The haproxy, traefik, keepalived and Technitium roles.
   - name: https://github.com/jpe-ansible/ansible-collection-platform.git
     type: git
     version: v0
