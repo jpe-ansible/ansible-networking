@@ -14,7 +14,8 @@ our values. Roles live in collections, the inventory loader in
 
 ## Ansible changes
 
-- Keep collections pinned in `requirements.yml` and name roles by their full collection name.
+- In `requirements.yml`, our own collections follow their floating major tag and all others have an exact version.
+- Name roles by their full collection name.
 - Preserve behavior unless a task explicitly authorizes a change.
 - Do not add custom scripts or weaken lint, hooks, or tests.
 

@@ -2,7 +2,7 @@
 
 This repository deploys the networking services of the homelab from the
 published infrastructure inventory. It holds playbooks, a thin inventory and our
-values. The roles come from pinned collections.
+values. The roles come from collections.
 
 | Service | Play | Hosts |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ values. The roles come from pinned collections.
 
 ## Installation
 
-Install the pinned collections in the Nix development shell:
+Install the collections in the Nix development shell:
 
 ```sh
 nix develop --command ansible-galaxy collection install -r requirements.yml -p .ansible/collections
