@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.1.0...v0.2.0) (2026-12-23)
+
+
+### Features
+
+* deploy the web entrances one at a time ([#3](https://github.com/jpe-ansible/ansible-networking/issues/3)) ([0447443](https://github.com/jpe-ansible/ansible-networking/commit/04474437ac6548fed428e2b1313abdf1df65f529))
+
 ## 0.1.0 (2026-12-23)
 
 
