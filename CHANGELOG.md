@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.2.2...v0.3.0) (2026-12-24)
+
+
+### Features
+
+* **technitium:** deploy the name service ([#10](https://github.com/jpe-ansible/ansible-networking/issues/10)) ([1fa6d60](https://github.com/jpe-ansible/ansible-networking/commit/1fa6d603f8ccfa11c465e848a7fa3e75253c69fe))
+
 ## [0.2.2](https://github.com/jpe-ansible/ansible-networking/compare/v0.2.1...v0.2.2) (2026-12-23)
 
 
