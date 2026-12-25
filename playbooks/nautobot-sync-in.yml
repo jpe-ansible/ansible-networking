@@ -7,10 +7,7 @@
 # through the run's own token (playbooks/tasks/nautobot_collection_access.yml).
 #
 # Not part of site.yml. Run directly:
-#   ansible-playbook -i inventory/hosts.yml playbooks/nautobot-sync-in.yml
-- name: Start the wall-clock budget
-  import_playbook: site/budget-gate.yml
-
+#   ansible-playbook playbooks/nautobot-sync-in.yml
 - name: Synchronize selected Nautobot components
   hosts: localhost
   gather_facts: false
@@ -130,6 +127,3 @@
             path: "{{ nautobot_collection_pve_ca_file.path }}"
             state: absent
           when: nautobot_collection_pve_ca_file.path is defined
-
-- name: Refuse a run past its wall-clock budget
-  import_playbook: site/budget-gate.yml

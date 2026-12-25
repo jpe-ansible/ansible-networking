@@ -1,4 +1,26 @@
 ---
+# The nautobot role reads the published inventory on its own host.
+tofu_data: "{{ hostvars['localhost']['tofu_data'] }}"
+
+# Shared trust bundle for OpenBao API clients.
+openbao_ca_path: "{{ lookup('env', 'BAO_CACERT') | default('/etc/ssl/certs/ca-certificates.crt', true) }}"
+
+# The primary of the shared apps database. The database and the productivity
+# apps name the same one; override it for a deliberate failover.
+postgres_apps_primary_host: "{{ lookup('env', 'POSTGRES_APPS_PRIMARY_HOST') | default(undef(), true) }}"
+
+# Every published web address lies under this name, never under the guest zone.
+ingress_domain: >-
+  {{ lookup('env', 'PROXMOX_SUBDOMAIN')
+     | default(undef(), true)
+     | mandatory('PROXMOX_SUBDOMAIN is not set') }}
+
+# Host name of the central sign-in; Nautobot builds its address from it.
+authelia_hostname: "{{ tofu_data.containers.authelia.hostname }}"
+
+# The token playbook reads this name without running the role.
+nautobot_superuser_name: admin
+
 # Nautobot IPAM/DCIM (issue #138). tofu-derived FQDNs/ports plus
 # OpenBao-sourced secrets (apps domain). OpenBao is the only source: each secret ends in
 # `| default(undef(), true) | mandatory(...)`, so an absent or empty value
@@ -40,7 +62,7 @@ nautobot_ui_fqdn: >-
   nautobot.{{ lookup('env', 'PROXMOX_SUBDOMAIN')
      or undef('PROXMOX_SUBDOMAIN is required for the Nautobot UI FQDN') }}
 
-# SECRET_KEY + superuser password from secret/apps/nautobot. The secrets registry
+# SECRET_KEY + superuser password from OpenBao, apps/nautobot. The secrets registry
 # generates secret_key; an absent field aborts the play rather than generating one here.
 nautobot_secret_key: >-
   {{ bao_apps_secrets.secret_key
@@ -52,10 +74,8 @@ nautobot_superuser_password: >-
      | default(undef(), true)
      | mandatory('NAUTOBOT_SUPERUSER_PASSWORD missing: OpenBao fetch did not supply it') }}
 
-# Export artifact target — the object-store bucket the published Ansible
-# inventory already lives in, which the sibling IaC repo declares as a plain
-# committed default. It is a bucket name, not a credential, so it is declared
-# rather than sourced from the environment; the environment only overrides it.
+# Export artifact target. The environment overrides the nautobot role's default,
+# nautobot_export_s3_bucket_default.
 #
 # The default is what keeps absence from resolving to an empty string: an empty
 # bucket renders into the runtime EnvironmentFile exactly like a real one, so
@@ -107,6 +127,7 @@ nautobot_collection_pve_api_url: >-
           (
             tofu_data.nodes
             | dict2items
+            | selectattr('value.commissioned', 'defined')
             | selectattr('value.commissioned', 'equalto', true)
             | list
           )
@@ -135,7 +156,7 @@ nautobot_collection_export_query_name: nautobot-export
 
 # Drift events post to the Cribl Stream HEC input (same listener the Grafana
 # alert path uses); the drift role appends /services/collector/event. Cribl
-# Stream accepts the same generated token; the drift
+# Stream accepts the same generated token (cribl_stream_group.yml); the drift
 # playbook fails closed while it is empty.
 nautobot_collection_drift_hec_url: "http://syslog.{{ ingress_domain }}:{{ cribl_hec_input_port }}"
 nautobot_collection_drift_hec_token: "{{ bao_apps_secrets.nautobot_drift_hec_token | default('', true) }}"

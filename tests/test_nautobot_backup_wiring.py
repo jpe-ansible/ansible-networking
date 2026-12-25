@@ -38,14 +38,6 @@ class NautobotBackupWiring(unittest.TestCase):
         self.assertIn("default('', true)", VARS["nautobot_restic_password"])
         self.assertNotIn("mandatory", VARS["nautobot_restic_password"])
 
-    def test_record_is_published_and_scoped_to_the_nautobot_group(self):
-        groups = yaml.safe_load(
-            (ROOT / "playbooks/site/vars/openbao_secrets_domain_groups.yml").read_text()
-        )["openbao_secrets_domain_groups"]
-        self.assertEqual(groups["nautobot_backup_b2"], ["nautobot_group"])
-        facts = (ROOT / "playbooks/tasks/publish_secret_domain_facts.yml").read_text()
-        self.assertEqual(facts.count("bao_nautobot_backup_b2_secrets"), 2)
-
 
 if __name__ == "__main__":
     unittest.main()

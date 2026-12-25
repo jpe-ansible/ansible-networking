@@ -57,8 +57,14 @@ jobs:
 
       - name: Verify the inventory the plays read
         env:
+          PROXMOX_SUBDOMAIN: apps.example.test
           TOFU_INVENTORY_PATH: ${{ github.workspace }}/tests/fixtures/inventory.json
         run: ansible-playbook tests/verify_inventory.yml
+
+      - name: Test the Nautobot playbooks and values
+        run: |
+          uv pip install --system 'pytest==9.2.0'
+          python3 -m pytest -q tests
 
       - name: Verify the rendered HAProxy and Nginx configuration
         run: >-

@@ -1,9 +1,9 @@
 ---
 # One-off workstation publisher for the Nautobot pipeline and sync-write
 # service-account tokens. Not imported by site.yml or any scheduled playbook.
-# First export BAO_TOKEN from the human-unlocked nautobot-token-publisher
+# First export BAO_TOKEN from the operator-unlocked nautobot-token-publisher
 # AppRole, then run:
-#   direnv exec . ansible-playbook -i inventory/hosts.yml playbooks/nautobot-service-tokens.yml
+#   direnv exec . ansible-playbook playbooks/nautobot-service-tokens.yml
 - name: Load the Nautobot source secret on the controller
   hosts: localhost
   connection: local
@@ -24,11 +24,11 @@
           - apps/nautobot
 
   tasks:
-    - name: Require the human-unlocked publisher token
+    - name: Require the operator-unlocked publisher token
       ansible.builtin.assert:
         that:
           - lookup('env', 'BAO_TOKEN') | length > 0
-        fail_msg: BAO_TOKEN must contain the human-unlocked Nautobot token-publisher token.
+        fail_msg: BAO_TOKEN must contain the operator-unlocked Nautobot token-publisher token.
         quiet: true
 
     # The account API is reached by FQDN from this controller, so no tofu
@@ -39,33 +39,20 @@
         groups: nautobot_group
         ansible_connection: local
 
-    - name: Load the shared OpenBao domain-to-group map
-      ansible.builtin.include_vars:
-        file: "{{ playbook_dir }}/site/vars/openbao_secrets_domain_groups.yml"
-
-    - name: Load the OpenBao domain catalog
-      ansible.builtin.import_tasks: tasks/load_openbao_secrets_catalog.yml
-
     - name: Fetch only the Nautobot app secret through the workstation reader
       ansible.builtin.include_role:
         name: dryvist.homelab.openbao_secrets
       vars:
-        openbao_secrets_domains: "{{ openbao_secrets_catalog.openbao_secrets_domains }}"
-        openbao_secrets_active_groups:
-          - nautobot_group
+        openbao_secrets_fail_when_unavailable: true
+        openbao_secrets_fail_on_missing_credentials: true
+        openbao_secrets_strict_reads: true
 
 - name: Publish only the pipeline and sync-write Nautobot service-account tokens
   hosts: nautobot_group
   connection: local
   gather_facts: false
   become: false
-  # This play does not run the nautobot role, so it loads the role's defaults
-  # files directly. They come before
-  # group_vars so group_vars keeps precedence on the keys both define.
   vars_files:
-    - ../roles/nautobot/defaults/main/00-core.yml
-    - ../roles/nautobot/defaults/main/01-seed.yml
-    - ../roles/nautobot/defaults/main/02-backup.yml
     - ../inventory/group_vars/nautobot_group.yml
   vars:
     ansible_become: false
@@ -89,15 +76,17 @@
     server_write_token_key: "{{ nautobot_collection_write_token_secret | dryvist.homelab.secret_path('field') }}"
 
   tasks:
-    - name: Require the human-unlocked publisher token before any account API call
+    - name: Require the operator-unlocked publisher token before any account API call
       ansible.builtin.assert:
         that:
           - lookup('env', 'BAO_TOKEN') | length > 0
-        fail_msg: BAO_TOKEN must contain the human-unlocked Nautobot token-publisher token.
+        fail_msg: BAO_TOKEN must contain the operator-unlocked Nautobot token-publisher token.
         quiet: true
 
-    - name: Publish the controller-loaded app secrets to this host
-      ansible.builtin.import_tasks: tasks/publish_secret_domain_facts.yml
+    - name: Give the app secret to this host
+      ansible.builtin.set_fact:
+        bao_apps_secrets: "{{ hostvars['localhost'].openbao_secrets_by_domain['apps'] }}"
+      no_log: true
 
     - name: Mint and publish the selected Nautobot service-account tokens
       ansible.builtin.include_role:

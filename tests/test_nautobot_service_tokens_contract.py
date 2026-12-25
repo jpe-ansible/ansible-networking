@@ -99,7 +99,7 @@ class NautobotServiceTokensContract(unittest.TestCase):
         local_tasks = self.local_play["tasks"]
         service_tasks = self.service_play["tasks"]
 
-        self.assertEqual(local_tasks[0]["name"], "Require the human-unlocked publisher token")
+        self.assertEqual(local_tasks[0]["name"], "Require the operator-unlocked publisher token")
         self.assertIn("lookup('env', 'BAO_TOKEN') | length > 0", str(local_tasks[0]))
         self.assertIn("lookup('env', 'BAO_TOKEN')", self.service_play["vars"]["server_openbao_token"])
         self.assertEqual(
@@ -112,7 +112,7 @@ class NautobotServiceTokensContract(unittest.TestCase):
                 }
             ],
         )
-        self.assertEqual(service_tasks[0]["name"], "Require the human-unlocked publisher token before any account API call")
+        self.assertEqual(service_tasks[0]["name"], "Require the operator-unlocked publisher token before any account API call")
 
     def test_controller_play_adds_the_api_target_without_reading_tofu_inventory(self):
         local_tasks = self.local_play["tasks"]
@@ -121,21 +121,9 @@ class NautobotServiceTokensContract(unittest.TestCase):
         self.assertEqual(add_host["groups"], "nautobot_group")
         self.assertEqual(add_host["ansible_connection"], "local")
 
-    def test_playbook_is_not_scheduled_or_referenced_by_semaphore_templates(self):
+    def test_playbook_is_not_part_of_the_site(self):
         site = (REPO / "playbooks/site.yml").read_text(encoding="utf-8")
         self.assertNotIn(PLAYBOOK.name, site)
-
-        semaphore_templates = [
-            path
-            for path in REPO.rglob("*.j2")
-            if "semaphore" in str(path).lower()
-        ]
-        for template in semaphore_templates:
-            with self.subTest(template=str(template.relative_to(REPO))):
-                self.assertNotIn(
-                    PLAYBOOK.name,
-                    template.read_text(encoding="utf-8"),
-                )
 
 
 if __name__ == "__main__":

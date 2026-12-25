@@ -5,10 +5,7 @@
 # run's own token (playbooks/tasks/nautobot_collection_access.yml).
 #
 # Not part of site.yml. Run directly:
-#   ansible-playbook -i inventory/hosts.yml playbooks/nautobot-sync-out.yml
-- name: Start the wall-clock budget
-  import_playbook: site/budget-gate.yml
-
+#   ansible-playbook playbooks/nautobot-sync-out.yml
 - name: Export Nautobot through the collection
   hosts: localhost
   gather_facts: false
@@ -31,6 +28,3 @@
         sync_out_read_token: "{{ nautobot_collection_read_token }}"
         sync_out_query_name: "{{ nautobot_collection_export_query_name }}"
         sync_out_object_storage_bucket: "{{ nautobot_export_s3_bucket }}"
-
-- name: Refuse a run past its wall-clock budget
-  import_playbook: site/budget-gate.yml

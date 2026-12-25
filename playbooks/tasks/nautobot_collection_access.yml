@@ -1,33 +1,17 @@
 ---
 # Reads the Nautobot credentials a collection flow needs and fails before any
 # role runs when one is empty. The application fields (Nautobot URL and the
-# Proxmox credentials) come from the shared apps domain facts. This file fetches
-# that domain itself, because the collection playbooks run on localhost with no
-# pre-fetch. The read and write credentials still come from the run's own token.
-# Their grammar leaves are declared once in inventory/group_vars/nautobot_group.yml.
+# Proxmox credentials) come from nautobot_secrets.yml. The read and write
+# credentials come from the run's own token; their places are declared once in
+# inventory/group_vars/nautobot_group.yml.
 #
 # Inputs: nautobot_collection_write_required (bool, default false),
 #         nautobot_collection_pve_required (bool, default false).
 # Sets:   nautobot_collection_read_token, nautobot_collection_nautobot_url,
 #         and, when required, nautobot_collection_write_token and the
 #         nautobot_collection_pve_* credentials.
-- name: Load the shared OpenBao domain-to-group map
-  ansible.builtin.include_vars:
-    file: "{{ playbook_dir }}/site/vars/openbao_secrets_domain_groups.yml"
-
-- name: Load the OpenBao domain catalog
-  ansible.builtin.import_tasks: load_openbao_secrets_catalog.yml
-
-- name: Fetch the OpenBao apps domain for Nautobot
-  ansible.builtin.include_role:
-    name: dryvist.homelab.openbao_secrets
-  vars:
-    openbao_secrets_domains: "{{ openbao_secrets_catalog.openbao_secrets_domains }}"
-    openbao_secrets_active_groups:
-      - nautobot_group
-
-- name: Publish the shared secret-domain facts
-  ansible.builtin.import_tasks: publish_secret_domain_facts.yml
+- name: Read the application's secrets
+  ansible.builtin.import_tasks: nautobot_secrets.yml
 
 - name: Read the Nautobot read credential
   community.hashi_vault.vault_kv2_get:
