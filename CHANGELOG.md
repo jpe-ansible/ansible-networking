@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.3.0...v0.4.0) (2026-12-25)
+
+
+### Features
+
+* **mailpit:** deploy Mailpit from this repository ([#13](https://github.com/jpe-ansible/ansible-networking/issues/13)) ([f3934f0](https://github.com/jpe-ansible/ansible-networking/commit/f3934f0760e714f75b395c333e3c895a790ed30b))
+
 ## [0.3.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.2.2...v0.3.0) (2026-12-24)
 
 
