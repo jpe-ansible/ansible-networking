@@ -17,6 +17,7 @@
     "unrelated": { "vmid": 104, "node": "node-a", "ip": "192.0.2.14", "hostname": "unrelated", "tags": ["cribl"] },
     "leased": { "vmid": 109, "node": "node-a", "ip": "leased.guest.test", "hostname": "leased", "tags": [] },
     "name-a": { "vmid": 107, "node": "node-a", "ip": "192.0.2.31", "hostname": "name-a", "tags": ["dns"] },
+    "mail-a": { "vmid": 110, "node": "node-a", "ip": "192.0.2.41", "hostname": "mail-a", "tags": ["smtp"] },
     "name-b": { "vmid": 108, "node": "node-a", "ip": "192.0.2.32", "hostname": "name-b", "tags": ["dns"] }
   }
 }

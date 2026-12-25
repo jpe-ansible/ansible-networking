@@ -61,3 +61,16 @@
 
   roles:
     - role: jacobpevans.platform.technitium_dns
+
+# Without the relay values in the environment Mailpit keeps every mail and
+# offers no manual forwarding. It never forwards by itself.
+- name: Configure the Mailpit mail relay
+  hosts: mailpit_group
+  become: true
+  gather_facts: false
+  tags:
+    - mailpit
+    - smtp
+
+  roles:
+    - role: jacobpevans.apps.mailpit_docker
