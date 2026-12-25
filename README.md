@@ -12,10 +12,11 @@ values. The roles come from collections.
 | Mailpit, the mail relay | `playbooks/site.yml`, tag `mailpit` | `mailpit_group` |
 | Nautobot, the record of addresses and hardware | `playbooks/site.yml`, tag `nautobot` | `nautobot_group` |
 
-Three more playbooks work through Nautobot's API and change no guest:
+Four more playbooks work through Nautobot's API and change no guest:
 
 - `nautobot-sync-in.yml` writes chosen components into Nautobot. Without switches it writes nothing.
 - `nautobot-sync-out.yml` exports the inventory to the object store.
+- `homebox-feed.yml` copies the hardware from Nautobot to Homebox. Without its switch it only counts.
 - `nautobot-drift.yml` compares Nautobot with the published inventory and reports the difference.
 
 `nautobot-service-tokens.yml` is started by hand to renew the logins of these playbooks.

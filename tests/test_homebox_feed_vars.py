@@ -8,7 +8,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[1]
 VARS = yaml.safe_load(
-    (REPO / "inventory/group_vars/homebox_group.yml").read_text(encoding="utf-8")
+    (REPO / "playbooks/vars/homebox-feed.yml").read_text(encoding="utf-8")
 )
 SECRET_PATH = re.compile(r"^[a-z0-9-]+/[a-z0-9-]+/(ro|rw|admin)$")
 
