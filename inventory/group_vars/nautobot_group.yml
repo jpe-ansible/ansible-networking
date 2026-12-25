@@ -62,13 +62,13 @@ nautobot_ui_fqdn: >-
   nautobot.{{ lookup('env', 'PROXMOX_SUBDOMAIN')
      or undef('PROXMOX_SUBDOMAIN is required for the Nautobot UI FQDN') }}
 
-# SECRET_KEY + superuser password from OpenBao, apps/nautobot. The secrets registry
+# SECRET_KEY + superuser password from OpenBao, nautobot_app_secret. The secrets registry
 # generates secret_key; an absent field aborts the play rather than generating one here.
 nautobot_secret_key: >-
   {{ bao_apps_secrets.secret_key
      | default(undef(), true)
-     | mandatory('nautobot secret_key is absent from apps/nautobot in OpenBao: '
-                 ~ 'run the secrets registry for apps/nautobot, then converge again') }}
+     | mandatory('nautobot secret_key is absent from its entry (nautobot_app_secret) in OpenBao: '
+                 ~ 'run the secrets registry, then converge again') }}
 nautobot_superuser_password: >-
   {{ bao_apps_secrets.superuser_password
      | default(undef(), true)
@@ -89,6 +89,12 @@ nautobot_collection_curated_components: []
 nautobot_collection_pve_components: []
 nautobot_collection_plan_only: true
 
+# Nautobot's own entry: SECRET_KEY, database and superuser password.
+nautobot_app_secret:
+  zone: int
+  service: nautobot
+  instance: main
+  access: rw
 # The pipeline's own token leaves (the inventory instance); they resolve through dryvist.homelab.secret_path.
 nautobot_collection_read_token_secret:
   zone: int
@@ -103,7 +109,6 @@ nautobot_collection_write_token_secret:
   access: rw
   kind: API_TOKEN
 nautobot_collection_app_secret:
-  path: apps/nautobot
   fields:
     nautobot_url: inventory_url
     pve_token_id: nautobot_proxmox_token_id
@@ -214,7 +219,8 @@ server_manage_app: "{{ nautobot_manage_app }}"
 server_manage_accounts: false
 server_secret_key: "{{ nautobot_secret_key }}"
 server_secret_key_file: "{{ nautobot_secret_key_file }}"
-server_secret_key_path: apps/nautobot
+server_openbao_mount: "{{ nautobot_app_secret | dryvist.homelab.secret_path('mount') }}"
+server_secret_key_path: "{{ nautobot_app_secret | dryvist.homelab.secret_path('path') }}"
 server_env: "{{ nautobot_env_without_secret_key }}"
 server_superuser_name: "{{ nautobot_superuser_name }}"
 server_superuser_email: "{{ nautobot_superuser_email }}"

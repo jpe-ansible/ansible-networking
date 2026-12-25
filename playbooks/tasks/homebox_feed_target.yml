@@ -5,7 +5,7 @@
 # target, and only when the run applies the feed, so a render-only run needs no
 # Homebox credential and makes no Homebox call.
 #
-# Inputs: homebox_feed_target (name, url, api_key_secret.path and .field),
+# Inputs: homebox_feed_target (name, url, api_key_secret, api_key_field),
 #         nautobot_collection_nautobot_url, nautobot_collection_read_token,
 #         homebox_feed_apply and the homebox_feed_* scope variables
 #         (vars/homebox-feed.yml).
@@ -20,13 +20,13 @@
       - name: homebox_feed
         credential_domain: apps
         paths:
-          - "{{ homebox_feed_target.api_key_secret.path }}"
+          - "{{ homebox_feed_target.api_key_secret }}"
   when: homebox_feed_apply | bool
 
 - name: Keep the Homebox API key for this target
   ansible.builtin.set_fact:
     homebox_feed_api_key: >-
-      {{ hostvars['localhost'].openbao_secrets_by_domain['homebox_feed'][homebox_feed_target.api_key_secret.field]
+      {{ hostvars['localhost'].openbao_secrets_by_domain['homebox_feed'][homebox_feed_target.api_key_field]
          | default('', true) }}
   no_log: true
   when: homebox_feed_apply | bool
@@ -36,7 +36,7 @@
     that: homebox_feed_api_key | length > 0
     fail_msg: >-
       Homebox API key missing, empty or unreadable for target {{ homebox_feed_target.name }}
-      ({{ homebox_feed_target.api_key_secret.path }}, field {{ homebox_feed_target.api_key_secret.field }}).
+      (field {{ homebox_feed_target.api_key_field }}).
     quiet: true
   when: homebox_feed_apply | bool
 

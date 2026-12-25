@@ -10,8 +10,10 @@ homebox_feed_targets:
   - name: main
     url: "https://homebox.{{ ingress_domain }}"
     api_key_secret:
-      path: homebox/main/rw
-      field: API_KEY
+      service: homebox
+      instance: main
+      access: rw
+    api_key_field: API_KEY
 
 # Scope. Devices and inventory items are always fed. A module is fed unless a rule
 # skips it; the first match wins: force-include, exclude pattern, price floor.

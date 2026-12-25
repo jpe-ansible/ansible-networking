@@ -108,7 +108,7 @@ class NautobotServiceTokensContract(unittest.TestCase):
                 {
                     "name": "apps",
                     "workstation_issuer_role": "apps-workstation",
-                    "paths": ["apps/nautobot"],
+                    "paths": [{"service": "nautobot", "instance": "main", "access": "rw"}],
                 }
             ],
         )

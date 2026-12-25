@@ -15,13 +15,15 @@
     ansible_become: false
     ansible_python_interpreter: auto_silent
     # The accounts role needs the existing Nautobot superuser password. Read
-    # only apps/nautobot through the workstation apps identity; BAO_TOKEN below
+    # only Nautobot's own entry through the workstation apps identity; BAO_TOKEN below
     # remains the separate, narrow publisher identity.
     openbao_secrets_domains:
       - name: apps
         workstation_issuer_role: apps-workstation
         paths:
-          - apps/nautobot
+          - service: nautobot
+            instance: main
+            access: rw
 
   tasks:
     - name: Require the operator-unlocked publisher token
