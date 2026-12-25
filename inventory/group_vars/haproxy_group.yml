@@ -1,0 +1,6 @@
+---
+# What the haproxy role needs from this environment.
+haproxy_stats_password: "{{ lookup('env', 'HAPROXY_STATS_PASSWORD') }}"
+
+# What the keepalived role needs from this environment.
+keepalived_auth_pass: "{{ lookup('env', 'KEEPALIVED_AUTH_PASS') | default('', true) }}"
