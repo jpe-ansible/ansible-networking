@@ -19,6 +19,7 @@
           - groups.cribl_edge == ['edge-a']
           - groups.cribl_stream_group == ['stream-a']
           - groups.technitium_dns_group == ['name-a', 'name-b']
+          - groups.mailpit_group == ['mail-a']
           - hostvars['edge-a'].container_ip == '192.0.2.12'
 
 - name: Verify the values the haproxy role reads
@@ -58,7 +59,7 @@
       ansible.builtin.assert:
         that:
           - "'unrelated' not in groups['all']"
-          - technitium_dns_a_records | map(attribute='name') | sort == ['name-a', 'name-b', 'unrelated']
+          - technitium_dns_a_records | map(attribute='name') | sort == ['mail-a', 'name-a', 'name-b', 'unrelated']
           - technitium_dns_dhcp_guest_fqdns == ['leased.guest.test']
 
     - name: Require the names beside the guests
