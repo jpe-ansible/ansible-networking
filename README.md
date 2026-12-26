@@ -61,7 +61,7 @@ role `dryvist.homelab.inventory_resolve` picks each container's connection.
 - `MAILPIT_RELAY_HOST`, `MAILPIT_RELAY_PORT`, `MAILPIT_RELAY_USERNAME`, `MAILPIT_RELAY_PASSWORD`, all optional
 - `NAUTOBOT_EXPORT_S3_BUCKET`, optional
 - `OPENBAO_APPROLE_APPS_ROLE_ID` and `_SECRET_ID` for Nautobot
-- `POSTGRES_APPS_PRIMARY_HOST`, optional
+- `POSTGRES_APPS_PRIMARY_HOST`
 - `PROXMOX_BMC_ADDRESSES`
 - `PROXMOX_IP_ADDRESSES`
 - `PROXMOX_SSH_KEY_PATH`
@@ -76,8 +76,8 @@ role `dryvist.homelab.inventory_resolve` picks each container's connection.
 ## Validate
 
 ```sh
-nix develop --command env PROXMOX_SUBDOMAIN=apps.example.test TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" \
-  ansible-playbook tests/verify_inventory.yml
+nix develop --command env POSTGRES_APPS_PRIMARY_HOST=apps-database PROXMOX_SUBDOMAIN=apps.example.test \
+  TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" ansible-playbook tests/verify_inventory.yml
 uvx --with pyyaml pytest -q tests
 nix develop --command ansible-playbook tests/template_render/verify/haproxy.yml -e render_tmp=/tmp
 nix develop --command ansible-playbook tests/template_render/verify/traefik.yml -e render_tmp=/tmp

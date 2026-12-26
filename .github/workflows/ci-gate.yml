@@ -55,6 +55,7 @@ jobs:
 
       - name: Verify the inventory the plays read
         env:
+          POSTGRES_APPS_PRIMARY_HOST: apps-database
           PROXMOX_SUBDOMAIN: apps.example.test
           TOFU_INVENTORY_PATH: ${{ github.workspace }}/tests/fixtures/inventory.json
         run: ansible-playbook tests/verify_inventory.yml
