@@ -20,6 +20,7 @@
           - groups.cribl_stream_group == ['stream-a']
           - groups.technitium_dns_group == ['name-a', 'name-b']
           - groups.mailpit_group == ['mail-a']
+          - groups.nautobot_group == ['ipam-a']
           - hostvars['edge-a'].container_ip == '192.0.2.12'
 
 - name: Verify the values the haproxy role reads
@@ -59,7 +60,9 @@
       ansible.builtin.assert:
         that:
           - "'unrelated' not in groups['all']"
-          - technitium_dns_a_records | map(attribute='name') | sort == ['mail-a', 'name-a', 'name-b', 'unrelated']
+          - >-
+            technitium_dns_a_records | map(attribute='name') | sort
+            == ['ipam-a', 'mail-a', 'name-a', 'name-b', 'sign-in', 'unrelated']
           - technitium_dns_dhcp_guest_fqdns == ['leased.guest.test']
 
     - name: Require the names beside the guests
@@ -72,3 +75,14 @@
               {'name': 'idrac-node-a', 'ip': '192.0.2.50'}]
           - >-
             technitium_dns_extra_cname_records == [{'name': 'llm-large', 'target': 'model-host.example.test'}]
+
+- name: Verify the values the nautobot role reads
+  hosts: nautobot_group
+  gather_facts: false
+  tasks:
+    - name: Require the port, the database host of the server layer and the sign-in address
+      ansible.builtin.assert:
+        that:
+          - nautobot_web_port | int == 8080
+          - server_db_host == 'apps-database.example.test'
+          - authelia_hostname == 'sign-in'

@@ -10,6 +10,16 @@ values. The roles come from collections.
 | Traefik, the HTTPS entrances, and keepalived, their shared address | `playbooks/site.yml`, tag `traefik` | `traefik_group`, one at a time |
 | Technitium, the name service: servers, zone and records | `playbooks/site.yml`, tag `technitium_dns` | `technitium_dns_group` |
 | Mailpit, the mail relay | `playbooks/site.yml`, tag `mailpit` | `mailpit_group` |
+| Nautobot, the record of addresses and hardware | `playbooks/site.yml`, tag `nautobot` | `nautobot_group` |
+
+Four more playbooks work through Nautobot's API and change no guest:
+
+- `nautobot-sync-in.yml` writes chosen components into Nautobot. Without switches it writes nothing.
+- `nautobot-sync-out.yml` exports the inventory to the object store.
+- `homebox-feed.yml` copies the hardware from Nautobot to Homebox. Without its switch it only counts.
+- `nautobot-drift.yml` compares Nautobot with the published inventory and reports the difference.
+
+`nautobot-service-tokens.yml` is started by hand to renew the logins of these playbooks.
 
 ## Installation
 
@@ -49,6 +59,9 @@ role `dryvist.homelab.inventory_resolve` picks each container's connection.
 - `LLM_LARGE_RUNNER_HOST`
 - `LLM_LARGE_RUNNER_IP`
 - `MAILPIT_RELAY_HOST`, `MAILPIT_RELAY_PORT`, `MAILPIT_RELAY_USERNAME`, `MAILPIT_RELAY_PASSWORD`, all optional
+- `NAUTOBOT_EXPORT_S3_BUCKET`, optional
+- `OPENBAO_APPROLE_APPS_ROLE_ID` and `_SECRET_ID` for Nautobot
+- `POSTGRES_APPS_PRIMARY_HOST`
 - `PROXMOX_BMC_ADDRESSES`
 - `PROXMOX_IP_ADDRESSES`
 - `PROXMOX_SSH_KEY_PATH`
@@ -63,7 +76,9 @@ role `dryvist.homelab.inventory_resolve` picks each container's connection.
 ## Validate
 
 ```sh
-nix develop --command env TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" ansible-playbook tests/verify_inventory.yml
+nix develop --command env POSTGRES_APPS_PRIMARY_HOST=apps-database PROXMOX_SUBDOMAIN=apps.example.test \
+  TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" ansible-playbook tests/verify_inventory.yml
+uvx --with pyyaml pytest -q tests
 nix develop --command ansible-playbook tests/template_render/verify/haproxy.yml -e render_tmp=/tmp
 nix develop --command ansible-playbook tests/template_render/verify/traefik.yml -e render_tmp=/tmp
 nix develop --command pre-commit run --all-files

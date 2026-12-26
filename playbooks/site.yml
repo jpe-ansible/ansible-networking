@@ -2,6 +2,11 @@
 - name: Load infrastructure inventory
   ansible.builtin.import_playbook: ../inventory/load_tofu.yml
 
+- name: Configure the baseline of our guests
+  ansible.builtin.import_playbook: jacobpevans.platform.baseline
+  vars:
+    baseline_hosts: nautobot_group
+
 # Forwards syslog to the Cribl Edge containers and NetFlow to Cribl Stream.
 - name: Configure HAProxy syslog/netflow VIP
   hosts: haproxy_group
@@ -74,3 +79,15 @@
 
   roles:
     - role: jacobpevans.apps.mailpit_docker
+
+- name: Configure Nautobot, the record of addresses and hardware
+  hosts: nautobot_group
+  become: true
+  tags: nautobot
+
+  pre_tasks:
+    - name: Load Nautobot's secrets
+      ansible.builtin.import_tasks: tasks/nautobot_secrets.yml
+
+  roles:
+    - role: jacobpevans.apps.nautobot

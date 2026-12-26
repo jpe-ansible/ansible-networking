@@ -6,13 +6,23 @@ collections:
     type: git
     version: v5
 
-  # The haproxy, traefik, keepalived and Technitium roles.
+  # The haproxy, traefik, keepalived and Technitium roles, and the guest baseline.
   - name: https://github.com/jpe-ansible/ansible-collection-platform.git
     type: git
     version: v0
 
-  # The mailpit_docker role.
+  # The mailpit_docker and nautobot roles.
   - name: https://github.com/jpe-ansible/ansible-collection-apps.git
+    type: git
+    version: v0
+
+  # The server layer of the nautobot role, and the synchronization with Nautobot.
+  - name: https://github.com/jpe-ansible/ansible-nautobot.git
+    type: git
+    version: v0
+
+  # Roles of the guest baseline.
+  - name: https://github.com/jpe-ansible/ansible-collection-observability.git
     type: git
     version: v0
 

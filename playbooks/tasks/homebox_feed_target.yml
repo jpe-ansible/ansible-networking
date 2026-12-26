@@ -1,0 +1,54 @@
+---
+# Feeds one Homebox instance from Nautobot through the jpe_ansible.nautobot
+# sync_out_homebox role. The play reads the Nautobot credentials once
+# (nautobot_collection_access.yml); this file reads the Homebox API key for the
+# target, and only when the run applies the feed, so a render-only run needs no
+# Homebox credential and makes no Homebox call.
+#
+# Inputs: homebox_feed_target (name, url, api_key_secret, api_key_field),
+#         nautobot_collection_nautobot_url, nautobot_collection_read_token,
+#         homebox_feed_apply and the homebox_feed_* scope variables
+#         (vars/homebox-feed.yml).
+- name: Read the Homebox API key
+  ansible.builtin.include_role:
+    name: dryvist.homelab.openbao_secrets
+  vars:
+    openbao_secrets_fail_when_unavailable: true
+    openbao_secrets_fail_on_missing_credentials: true
+    openbao_secrets_strict_reads: true
+    openbao_secrets_domains:
+      - name: homebox_feed
+        credential_domain: apps
+        paths:
+          - "{{ homebox_feed_target.api_key_secret }}"
+  when: homebox_feed_apply | bool
+
+- name: Keep the Homebox API key for this target
+  ansible.builtin.set_fact:
+    homebox_feed_api_key: >-
+      {{ hostvars['localhost'].openbao_secrets_by_domain['homebox_feed'][homebox_feed_target.api_key_field]
+         | default('', true) }}
+  no_log: true
+  when: homebox_feed_apply | bool
+
+- name: Require a non-empty Homebox API key
+  ansible.builtin.assert:
+    that: homebox_feed_api_key | length > 0
+    fail_msg: >-
+      Homebox API key missing, empty or unreadable for target {{ homebox_feed_target.name }}
+      (field {{ homebox_feed_target.api_key_field }}).
+    quiet: true
+  when: homebox_feed_apply | bool
+
+- name: Run the Homebox feed for {{ homebox_feed_target.name }}
+  ansible.builtin.include_role:
+    name: jpe_ansible.nautobot.sync_out_homebox
+  vars:
+    sync_out_homebox_nautobot_url: "{{ nautobot_collection_nautobot_url }}"
+    sync_out_homebox_read_token: "{{ nautobot_collection_read_token }}"
+    sync_out_homebox_apply: "{{ homebox_feed_apply | bool }}"
+    sync_out_homebox_url: "{{ homebox_feed_target.url }}"
+    sync_out_homebox_api_key: "{{ homebox_feed_api_key if homebox_feed_apply | bool else '' }}"
+    sync_out_homebox_min_price_cents: "{{ homebox_feed_min_price_cents }}"
+    sync_out_homebox_always_include_asset_tag_prefixes: "{{ homebox_feed_always_include_asset_tag_prefixes }}"
+    sync_out_homebox_exclude_asset_tag_patterns: "{{ homebox_feed_exclude_asset_tag_patterns }}"
