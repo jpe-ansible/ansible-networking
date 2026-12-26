@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/jpe-ansible/ansible-networking/compare/v0.5.0...v0.5.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** take every collection from its source repository ([#19](https://github.com/jpe-ansible/ansible-networking/issues/19)) ([d58e7d0](https://github.com/jpe-ansible/ansible-networking/commit/d58e7d0428d592d3fb0f825b2cf03539c23ec1e1))
+
 ## [0.5.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.4.0...v0.5.0) (2026-12-26)
 
 
