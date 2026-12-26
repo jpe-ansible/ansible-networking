@@ -1,4 +1,4 @@
-"""The Nautobot MCP token is published by inventory and can never write."""
+"""Inventory switches on publishing the Nautobot MCP token."""
 
 from pathlib import Path
 
