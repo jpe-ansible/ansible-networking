@@ -21,6 +21,11 @@ collections:
     type: git
     version: v0
 
+  # A dependency of ansible-nautobot, from its source repository.
+  - name: https://github.com/nautobot/nautobot-ansible.git
+    type: git
+    version: v6.3.1
+
   # Roles of the guest baseline.
   - name: https://github.com/jpe-ansible/ansible-collection-observability.git
     type: git
