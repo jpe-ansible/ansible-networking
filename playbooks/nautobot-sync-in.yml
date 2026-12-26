@@ -8,6 +8,9 @@
 #
 # Not part of site.yml. Run directly:
 #   ansible-playbook playbooks/nautobot-sync-in.yml
+- name: Start the wall-clock budget
+  ansible.builtin.import_playbook: dryvist.homelab.converge_gate
+
 - name: Synchronize selected Nautobot components
   hosts: localhost
   gather_facts: false
@@ -127,3 +130,6 @@
             path: "{{ nautobot_collection_pve_ca_file.path }}"
             state: absent
           when: nautobot_collection_pve_ca_file.path is defined
+
+- name: Refuse a run past its wall-clock budget
+  ansible.builtin.import_playbook: dryvist.homelab.converge_gate

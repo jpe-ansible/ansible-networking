@@ -8,6 +8,9 @@
 #
 # Not part of site.yml. Run directly:
 #   ansible-playbook playbooks/nautobot-drift.yml
+- name: Start the wall-clock budget
+  ansible.builtin.import_playbook: dryvist.homelab.converge_gate
+
 - name: Report Nautobot drift through the collection
   hosts: localhost
   gather_facts: false
@@ -42,3 +45,6 @@
         drift_hec_token: "{{ nautobot_collection_drift_hec_token }}"
         drift_source_groups: "{{ nautobot_collection_drift_source_groups }}"
         drift_unmodelled_domains: "{{ nautobot_collection_drift_unmodelled_domains }}"
+
+- name: Refuse a run past its wall-clock budget
+  ansible.builtin.import_playbook: dryvist.homelab.converge_gate

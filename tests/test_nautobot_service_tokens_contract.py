@@ -18,9 +18,9 @@ class NautobotServiceTokensContract(unittest.TestCase):
         cls.plays = yaml.safe_load(PLAYBOOK.read_text(encoding="utf-8"))
         cls.group_vars = yaml.safe_load(GROUP_VARS.read_text(encoding="utf-8"))
         cls.access_tasks = yaml.safe_load(ACCESS_TASKS.read_text(encoding="utf-8"))
-        cls.local_play = next(play for play in cls.plays if play["hosts"] == "localhost")
+        cls.local_play = next(play for play in cls.plays if play.get("hosts") == "localhost")
         cls.service_play = next(
-            play for play in cls.plays if play["hosts"] == "nautobot_group"
+            play for play in cls.plays if play.get("hosts") == "nautobot_group"
         )
         cls.publisher = next(
             task["ansible.builtin.include_role"]

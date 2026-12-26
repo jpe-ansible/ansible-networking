@@ -9,6 +9,9 @@
 # Not part of site.yml. Renders and logs the feed size without calling Homebox
 # unless the run passes -e homebox_feed_apply=true:
 #   ansible-playbook playbooks/homebox-feed.yml
+- name: Start the wall-clock budget
+  ansible.builtin.import_playbook: dryvist.homelab.converge_gate
+
 - name: Feed Homebox from Nautobot
   hosts: localhost
   gather_facts: false
@@ -30,3 +33,6 @@
       loop_control:
         loop_var: homebox_feed_target
         label: "{{ homebox_feed_target.name }}"
+
+- name: Refuse a run past its wall-clock budget
+  ansible.builtin.import_playbook: dryvist.homelab.converge_gate
