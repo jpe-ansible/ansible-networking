@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.4.0...v0.5.0) (2026-12-26)
+
+
+### Features
+
+* **nautobot:** deploy Nautobot and its synchronization from this repository ([#17](https://github.com/jpe-ansible/ansible-networking/issues/17)) ([d28a1a7](https://github.com/jpe-ansible/ansible-networking/commit/d28a1a7be66a719b8e35f02b97f716085ab18d0e))
+
+
+### Bug Fixes
+
+* **nautobot:** use parsed inventory from resolver ([d28a1a7](https://github.com/jpe-ansible/ansible-networking/commit/d28a1a7be66a719b8e35f02b97f716085ab18d0e))
+
 ## [0.4.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.3.0...v0.4.0) (2026-12-25)
 
 
