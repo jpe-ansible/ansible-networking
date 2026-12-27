@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.5.1...v0.6.0) (2026-12-27)
+
+
+### Features
+
+* **inventory:** hold the values that the collection roles read from the environment ([#16](https://github.com/jpe-ansible/ansible-networking/issues/16)) ([6871bba](https://github.com/jpe-ansible/ansible-networking/commit/6871bba03390c2d3d8eec9cd8340509290c54c9b))
+
 ## [0.5.1](https://github.com/jpe-ansible/ansible-networking/compare/v0.5.0...v0.5.1) (2026-12-26)
 
 
