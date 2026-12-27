@@ -1,0 +1,3 @@
+---
+# What the haproxy role needs from this environment.
+haproxy_stats_password: "{{ lookup('env', 'HAPROXY_STATS_PASSWORD') }}"
