@@ -74,6 +74,7 @@
     # get a <name>-tunnel router on the loopback entryPoint.
     traefik_public_ingress: { domain: "pub.example.com", origin_port: 8480 }
     traefik_public_entrypoint: tunnel
+    traefik_restricted_listeners: []
     # Wall/glance kiosk bypass. The role derives the route names from
     # inventory/group_vars/all.yml's wall_kiosk_route_names; this render loads
     # no defaults, so it sets the result directly. The network is set here
