@@ -18,6 +18,8 @@
     "leased": { "vmid": 109, "node": "node-a", "ip": "leased.guest.test", "hostname": "leased", "tags": [] },
     "name-a": { "vmid": 107, "node": "node-a", "ip": "192.0.2.31", "hostname": "name-a", "tags": ["dns"] },
     "mail-a": { "vmid": 110, "node": "node-a", "ip": "192.0.2.41", "hostname": "mail-a", "tags": ["smtp"] },
+    "ipam-a": { "vmid": 111, "node": "node-a", "ip": "192.0.2.42", "hostname": "ipam-a", "tags": ["nautobot"] },
+    "authelia": { "vmid": 112, "node": "node-a", "ip": "192.0.2.43", "hostname": "sign-in", "tags": ["authelia"] },
     "name-b": { "vmid": 108, "node": "node-a", "ip": "192.0.2.32", "hostname": "name-b", "tags": ["dns"] }
   }
 }
