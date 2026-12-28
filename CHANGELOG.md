@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.6.0...v0.7.0) (2026-12-28)
+
+
+### Features
+
+* **nautobot:** remove the inventory export playbook and its settings ([#25](https://github.com/jpe-ansible/ansible-networking/issues/25)) ([46ba0f8](https://github.com/jpe-ansible/ansible-networking/commit/46ba0f837c348f77e48f300496ea9db7f29c0cca))
+
 ## [0.6.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.5.1...v0.6.0) (2026-12-27)
 
 
