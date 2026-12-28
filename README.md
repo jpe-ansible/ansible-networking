@@ -12,10 +12,9 @@ values. The roles come from collections.
 | Mailpit, the mail relay | `playbooks/site.yml`, tag `mailpit` | `mailpit_group` |
 | Nautobot, the record of addresses and hardware | `playbooks/site.yml`, tag `nautobot` | `nautobot_group` |
 
-Four more playbooks work through Nautobot's API and change no guest:
+Three more playbooks work through Nautobot's API and change no guest:
 
 - `nautobot-sync-in.yml` writes chosen components into Nautobot. Without switches it writes nothing.
-- `nautobot-sync-out.yml` exports the inventory to the object store.
 - `homebox-feed.yml` copies the hardware from Nautobot to Homebox. Without its switch it only counts.
 - `nautobot-drift.yml` compares Nautobot with the published inventory and reports the difference.
 
@@ -59,7 +58,6 @@ role `dryvist.homelab.inventory_resolve` picks each container's connection.
 - `LLM_LARGE_RUNNER_HOST`
 - `LLM_LARGE_RUNNER_IP`
 - `MAILPIT_RELAY_HOST`, `MAILPIT_RELAY_PORT`, `MAILPIT_RELAY_USERNAME`, `MAILPIT_RELAY_PASSWORD`, all optional
-- `NAUTOBOT_EXPORT_S3_BUCKET`, optional
 - `OPENBAO_APPROLE_APPS_ROLE_ID` and `_SECRET_ID` for Nautobot
 - `POSTGRES_APPS_PRIMARY_HOST`
 - `PROXMOX_BMC_ADDRESSES`
