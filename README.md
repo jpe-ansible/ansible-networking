@@ -11,6 +11,7 @@ values. The roles come from collections.
 | Technitium, the name service: servers, zone and records | `playbooks/site.yml`, tag `technitium_dns` | `technitium_dns_group` |
 | Mailpit, the mail relay | `playbooks/site.yml`, tag `mailpit` | `mailpit_group` |
 | Nautobot, the record of addresses and hardware | `playbooks/site.yml`, tag `nautobot` | `nautobot_group` |
+| Package upgrade, one guest after another; it stops at the first that fails | `playbooks/upgrade.yml`, not part of `site.yml` | `mailpit_group` |
 
 Three more playbooks work through Nautobot's API and change no guest:
 
