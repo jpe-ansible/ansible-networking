@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.7.0...v0.8.0) (2026-12-29)
+
+
+### Features
+
+* upgrade the packages of our guests with their own playbook ([#27](https://github.com/jpe-ansible/ansible-networking/issues/27)) ([4978588](https://github.com/jpe-ansible/ansible-networking/commit/49785883cf729ff3c12bef8ad516a3eecd72e89c))
+
 ## [0.7.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.6.0...v0.7.0) (2026-12-28)
 
 
