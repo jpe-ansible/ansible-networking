@@ -13,6 +13,9 @@ values. The roles come from collections.
 | Nautobot, the record of addresses and hardware | `playbooks/site.yml`, tag `nautobot` | `nautobot_group` |
 | Package upgrade, one guest after another; it stops at the first that fails | `playbooks/upgrade.yml`, not part of `site.yml` | `mailpit_group` |
 
+`rotate-phpipam-passwords.yml` renews the two database passwords of phpIPAM and runs on its own. Its first run only
+stores the passwords in use.
+
 Three more playbooks work through Nautobot's API and change no guest:
 
 - `nautobot-sync-in.yml` writes chosen components into Nautobot. Without switches it writes nothing.
@@ -60,6 +63,7 @@ role `dryvist.homelab.inventory_resolve` picks each container's connection.
 - `LLM_LARGE_RUNNER_IP`
 - `MAILPIT_RELAY_HOST`, `MAILPIT_RELAY_PORT`, `MAILPIT_RELAY_USERNAME`, `MAILPIT_RELAY_PASSWORD`, all optional
 - `OPENBAO_APPROLE_APPS_ROLE_ID` and `_SECRET_ID` for Nautobot
+- `OPENBAO_SEED_WRITER_TOKEN` for the renewal of phpIPAM's passwords
 - `POSTGRES_APPS_PRIMARY_HOST`
 - `PROXMOX_BMC_ADDRESSES`
 - `PROXMOX_IP_ADDRESSES`
