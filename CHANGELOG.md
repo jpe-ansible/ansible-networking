@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.8.0...v0.9.0) (2026-12-30)
+
+
+### Features
+
+* upgrade the packages of the Authelia guests ([#31](https://github.com/jpe-ansible/ansible-networking/issues/31)) ([d1eb58e](https://github.com/jpe-ansible/ansible-networking/commit/d1eb58e72c919a5b49a49e6d29b9b9513c5206c9))
+
 ## [0.8.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.7.0...v0.8.0) (2026-12-29)
 
 
