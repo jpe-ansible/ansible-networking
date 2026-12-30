@@ -20,7 +20,7 @@
           - groups.cribl_stream_group == ['stream-a']
           - groups.technitium_dns_group == ['name-a', 'name-b']
           - groups.mailpit_group == ['mail-a']
-          - groups.authelia_group == ['sign-in']
+          - groups.authelia_group == ['authelia']
           - groups.nautobot_group == ['ipam-a']
           - hostvars['edge-a'].container_ip == '192.0.2.12'
 
