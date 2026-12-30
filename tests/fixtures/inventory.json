@@ -20,6 +20,7 @@
     "mail-a": { "vmid": 110, "node": "node-a", "ip": "192.0.2.41", "hostname": "mail-a", "tags": ["smtp"] },
     "ipam-a": { "vmid": 111, "node": "node-a", "ip": "192.0.2.42", "hostname": "ipam-a", "tags": ["nautobot"] },
     "authelia": { "vmid": 112, "node": "node-a", "ip": "192.0.2.43", "hostname": "sign-in", "tags": ["authelia"] },
+    "phpipam-a": { "vmid": 113, "node": "node-a", "ip": "192.0.2.44", "hostname": "phpipam-a", "tags": ["ipam"] },
     "name-b": { "vmid": 108, "node": "node-a", "ip": "192.0.2.32", "hostname": "name-b", "tags": ["dns"] }
   }
 }

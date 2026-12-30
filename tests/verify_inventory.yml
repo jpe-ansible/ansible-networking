@@ -22,6 +22,7 @@
           - groups.mailpit_group == ['mail-a']
           - groups.authelia_group == ['authelia']
           - groups.nautobot_group == ['ipam-a']
+          - groups.phpipam_group == ['phpipam-a']
           - hostvars['edge-a'].container_ip == '192.0.2.12'
 
 - name: Verify the values the haproxy role reads

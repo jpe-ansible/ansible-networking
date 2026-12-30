@@ -80,6 +80,17 @@
   roles:
     - role: jacobpevans.apps.mailpit_docker
 
+- name: Configure phpIPAM
+  hosts: phpipam_group
+  become: true
+  gather_facts: false
+  tags:
+    - phpipam
+    - ipam
+
+  roles:
+    - role: jacobpevans.apps.phpipam
+
 - name: Configure Nautobot, the record of addresses and hardware
   hosts: nautobot_group
   become: true
