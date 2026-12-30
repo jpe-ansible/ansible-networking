@@ -31,6 +31,7 @@
           traefik_group: [traefik]
           technitium_dns_group: [dns]
           mailpit_group: [smtp]
+          authelia_group: [authelia]
           nautobot_group: [nautobot]
           # HAProxy forwards to these and the DNS zone names them; no play here changes them.
           cribl_edge: [cribl, edge]

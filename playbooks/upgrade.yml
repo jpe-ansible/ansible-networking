@@ -8,7 +8,7 @@
   ansible.builtin.import_playbook: ../inventory/load_tofu.yml
 
 - name: Upgrade the packages of our guests
-  hosts: mailpit_group
+  hosts: mailpit_group:authelia_group
   become: true
   gather_facts: false
   serial: 1
