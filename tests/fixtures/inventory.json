@@ -2,7 +2,7 @@
   "domain": "example.test",
   "nodes": { "node-a": { "role": "node-a" } },
   "constants": {
-    "service_ports": { "splunk_hec": 8088 },
+    "service_ports": { "splunk_hec": 8088, "object_storage_s3": 9000 },
     "syslog_ports": {},
     "serving": { "host": "model-host", "ip": "192.0.2.40" }
   },
@@ -20,6 +20,7 @@
     "mail-a": { "vmid": 110, "node": "node-a", "ip": "192.0.2.41", "hostname": "mail-a", "tags": ["smtp"] },
     "ipam-a": { "vmid": 111, "node": "node-a", "ip": "192.0.2.42", "hostname": "ipam-a", "tags": ["nautobot"] },
     "authelia": { "vmid": 112, "node": "node-a", "ip": "192.0.2.43", "hostname": "sign-in", "tags": ["authelia"] },
+    "s3": { "vmid": 113, "node": "node-a", "ip": "192.0.2.44", "hostname": "store-a", "tags": [] },
     "name-b": { "vmid": 108, "node": "node-a", "ip": "192.0.2.32", "hostname": "name-b", "tags": ["dns"] }
   }
 }
