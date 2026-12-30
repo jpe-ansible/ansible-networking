@@ -5,6 +5,10 @@ tofu_data: "{{ hostvars['localhost']['tofu_data'] }}"
 # Each server is configured through its own API.
 technitium_dns_host: "{{ container_ip }}"
 
+# The object store, from which the DNS server's program is installed.
+object_storage_url: >-
+  http://{{ tofu_data.containers['s3'].ip }}:{{ tofu_data.constants.service_ports.object_storage_s3 }}
+
 # The machine that serves the large model: a full name from the environment, or
 # the host and address the inventory publishes. No fallback address: a wrong
 # one would be published as authoritative DNS. The role stops a run that names

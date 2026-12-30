@@ -63,8 +63,13 @@
           - "'unrelated' not in groups['all']"
           - >-
             technitium_dns_a_records | map(attribute='name') | sort
-            == ['ipam-a', 'mail-a', 'name-a', 'name-b', 'sign-in', 'unrelated']
+            == ['ipam-a', 'mail-a', 'name-a', 'name-b', 'sign-in', 'store-a', 'unrelated']
           - technitium_dns_dhcp_guest_fqdns == ['leased.guest.test']
+
+    - name: Require the address the server's program comes from
+      ansible.builtin.assert:
+        that:
+          - object_storage_url == 'http://192.0.2.44:9000'
 
     - name: Require the names beside the guests
       ansible.builtin.assert:
