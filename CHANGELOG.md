@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/jpe-ansible/ansible-networking/compare/v0.9.0...v0.9.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **technitium:** give the install role the object store's address ([#35](https://github.com/jpe-ansible/ansible-networking/issues/35)) ([e30a38b](https://github.com/jpe-ansible/ansible-networking/commit/e30a38b8752dbb7d352b6855ea117a39b9b1d562))
+
 ## [0.9.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.8.0...v0.9.0) (2026-12-30)
 
 
