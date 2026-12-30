@@ -5,7 +5,8 @@
 - name: Configure the baseline of our guests
   ansible.builtin.import_playbook: jacobpevans.platform.baseline
   vars:
-    baseline_hosts: nautobot_group
+    baseline_hosts: >-
+      haproxy_group:traefik_group:technitium_dns_group:mailpit_group:nautobot_group:authelia_group
 
 # Forwards syslog to the Cribl Edge containers and NetFlow to Cribl Stream.
 - name: Configure HAProxy syslog/netflow VIP

@@ -10,7 +10,29 @@
 - name: Verify the hosts of each group
   hosts: localhost
   gather_facts: false
+  vars:
+    site_plays: >-
+      {{ lookup('ansible.builtin.file', playbook_dir ~ '/../playbooks/site.yml') | from_yaml }}
+    baseline_plays: >-
+      {{ site_plays
+         | selectattr('ansible.builtin.import_playbook', 'defined')
+         | selectattr('ansible.builtin.import_playbook', 'equalto', 'jacobpevans.platform.baseline')
+         | list }}
   tasks:
+    - name: Require one baseline import after inventory loading and each guest group once
+      ansible.builtin.assert:
+        that:
+          - baseline_plays | length == 1
+          - site_plays[0]['ansible.builtin.import_playbook'] == '../inventory/load_tofu.yml'
+          - site_plays[1]['ansible.builtin.import_playbook'] == 'jacobpevans.platform.baseline'
+          - >-
+            baseline_plays[0].vars.baseline_hosts.split(':') | unique | list | length
+            == baseline_plays[0].vars.baseline_hosts.split(':') | length
+          - >-
+            baseline_plays[0].vars.baseline_hosts.split(':') | sort
+            == ['authelia_group', 'haproxy_group', 'mailpit_group', 'nautobot_group',
+                'technitium_dns_group', 'traefik_group']
+
     - name: Require one host per group and the backend address
       ansible.builtin.assert:
         that:

@@ -8,3 +8,11 @@ wall_kiosk_route_names: [wall, glance, homarr-v2, unifi-insights]
 
 # What the keepalived role needs from this environment.
 keepalived_auth_pass: "{{ lookup('env', 'KEEPALIVED_AUTH_PASS') | default('', true) }}"
+
+systemd_restart_policy_services:
+  - traefik
+  - keepalived
+
+syslog_forwarder_program_routes:
+  - program: traefik
+    port: "{{ tofu_data.constants.syslog_port_map.proxy.standard | default(523) }}"
