@@ -2,6 +2,10 @@
 # What the haproxy role needs from this environment.
 haproxy_stats_password: "{{ lookup('env', 'HAPROXY_STATS_PASSWORD') }}"
 
+# The port on which Cribl Stream takes HTTP events. It stays off the backend hosts: the role reads
+# all their variables, and Ansible resolves no `hostvars` inside them.
+cribl_hec_input_port: "{{ hostvars['localhost']['tofu_data']['constants']['service_ports']['splunk_hec'] }}"
+
 systemd_restart_policy_services:
   - haproxy
   - nginx

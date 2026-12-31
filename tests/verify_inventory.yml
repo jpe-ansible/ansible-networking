@@ -42,6 +42,13 @@
       ansible.builtin.assert:
         that: cribl_hec_input_port | int == 8088
 
+    - name: Require backend hosts whose variables all resolve, as the role reads them
+      ansible.builtin.validate_argument_spec:
+        argument_spec:
+          haproxy_syslog_backend_servers: {type: list, elements: dict, required: true}
+      vars:
+        haproxy_syslog_backend_servers: "{{ groups['cribl_edge'] | map('extract', hostvars) | list }}"
+
 - name: Verify the values the ingress roles read
   hosts: traefik_group
   gather_facts: false
