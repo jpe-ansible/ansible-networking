@@ -11,6 +11,16 @@
   hosts: localhost
   gather_facts: false
   tasks:
+    - name: Require the baseline right after the loader, for each group this repository configures
+      ansible.builtin.assert:
+        that:
+          - site_plays[1]['ansible.builtin.import_playbook'] == 'jacobpevans.platform.baseline'
+          - >-
+            site_plays[1].vars.baseline_hosts.split(':') | sort
+            == ['haproxy_group', 'mailpit_group', 'nautobot_group', 'technitium_dns_group', 'traefik_group']
+      vars:
+        site_plays: "{{ lookup('ansible.builtin.file', playbook_dir ~ '/../playbooks/site.yml') | from_yaml }}"
+
     - name: Require one host per group and the backend address
       ansible.builtin.assert:
         that:

@@ -1,3 +1,16 @@
 ---
 # What the haproxy role needs from this environment.
 haproxy_stats_password: "{{ lookup('env', 'HAPROXY_STATS_PASSWORD') }}"
+
+systemd_restart_policy_services:
+  - haproxy
+  - nginx
+
+syslog_forwarder_target_host: >-
+  {{ tofu_data.containers[groups['cribl_edge'] | first].ip }}
+
+syslog_forwarder_program_routes:
+  - program: haproxy
+    port: >-
+      {{ tofu_data.constants.syslog_port_map.get(
+        'proxy', tofu_data.constants.syslog_port_map.linux).high }}
