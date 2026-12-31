@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.9.2...v0.10.0) (2026-12-31)
+
+
+### Features
+
+* **baseline:** cover every managed guest ([#34](https://github.com/jpe-ansible/ansible-networking/issues/34)) ([c663a1c](https://github.com/jpe-ansible/ansible-networking/commit/c663a1c3ae5bf39d3475564bb488cf70c81a52ee))
+
 ## [0.9.2](https://github.com/jpe-ansible/ansible-networking/compare/v0.9.1...v0.9.2) (2026-12-31)
 
 
