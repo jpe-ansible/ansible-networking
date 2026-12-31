@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/jpe-ansible/ansible-networking/compare/v0.10.0...v0.10.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **haproxy:** give the event port to the proxy group only ([#41](https://github.com/jpe-ansible/ansible-networking/issues/41)) ([8228ace](https://github.com/jpe-ansible/ansible-networking/commit/8228ace508a54c9db3a3d7d79e47076600e8019b))
+
 ## [0.10.0](https://github.com/jpe-ansible/ansible-networking/compare/v0.9.2...v0.10.0) (2026-12-31)
 
 
