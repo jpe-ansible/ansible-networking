@@ -92,3 +92,14 @@
           - nautobot_web_port | int == 8080
           - server_db_host == 'apps-database.example.test'
           - authelia_hostname == 'sign-in'
+
+    - name: Require the plays that read facts to gather them in every tagged run
+      ansible.builtin.assert:
+        that:
+          - fact_plays | length == 2
+          - fact_plays | selectattr('tags', 'defined') | list == []
+          - fact_plays | selectattr('gather_facts', 'defined') | list == []
+      vars:
+        fact_plays: >-
+          {{ lookup('ansible.builtin.file', '../playbooks/site.yml') | from_yaml
+             | selectattr('name', 'match', 'Configure (the Traefik|Nautobot)') | list }}
