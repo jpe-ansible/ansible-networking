@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.2](https://github.com/jpe-ansible/ansible-networking/compare/v0.9.1...v0.9.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **ansible:** read host facts in every run ([#38](https://github.com/jpe-ansible/ansible-networking/issues/38)) ([9b4e507](https://github.com/jpe-ansible/ansible-networking/commit/9b4e507235291aff333389647e9d7e7f6cf14fdd))
+
 ## [0.9.1](https://github.com/jpe-ansible/ansible-networking/compare/v0.9.0...v0.9.1) (2026-12-30)
 
 
