@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.2](https://github.com/jpe-ansible/ansible-networking/compare/v0.10.1...v0.10.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* **nautobot:** remove the copy that runs from ansible-productivity ([#44](https://github.com/jpe-ansible/ansible-networking/issues/44)) ([a8dd527](https://github.com/jpe-ansible/ansible-networking/commit/a8dd527077243c20697ecd283dbb06ba362a727f))
+
 ## [0.10.1](https://github.com/jpe-ansible/ansible-networking/compare/v0.10.0...v0.10.1) (2026-12-31)
 
 
