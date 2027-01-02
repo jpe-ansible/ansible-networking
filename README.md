@@ -10,16 +10,7 @@ values. The roles come from collections.
 | Traefik, the HTTPS entrances, and keepalived, their shared address | `playbooks/site.yml`, tag `traefik` | `traefik_group`, one at a time |
 | Technitium, the name service: servers, zone and records | `playbooks/site.yml`, tag `technitium_dns` | `technitium_dns_group` |
 | Mailpit, the mail relay | `playbooks/site.yml`, tag `mailpit` | `mailpit_group` |
-| Nautobot, the record of addresses and hardware | `playbooks/site.yml`, tag `nautobot` | `nautobot_group` |
 | Package upgrade, one guest at a time; stops at the first that fails | `playbooks/upgrade.yml`, not part of `site.yml` | `mailpit_group`, `authelia_group` |
-
-Three more playbooks work through Nautobot's API and change no guest:
-
-- `nautobot-sync-in.yml` writes chosen components into Nautobot. Without switches it writes nothing.
-- `homebox-feed.yml` copies the hardware from Nautobot to Homebox. Without its switch it only counts.
-- `nautobot-drift.yml` compares Nautobot with the published inventory and reports the difference.
-
-`nautobot-service-tokens.yml` is started by hand to renew the logins of these playbooks.
 
 ## Installation
 
@@ -59,7 +50,6 @@ role `dryvist.homelab.inventory_resolve` picks each container's connection.
 - `LLM_LARGE_RUNNER_HOST`
 - `LLM_LARGE_RUNNER_IP`
 - `MAILPIT_RELAY_HOST`, `MAILPIT_RELAY_PORT`, `MAILPIT_RELAY_USERNAME`, `MAILPIT_RELAY_PASSWORD`, all optional
-- `OPENBAO_APPROLE_APPS_ROLE_ID` and `_SECRET_ID` for Nautobot
 - `POSTGRES_APPS_PRIMARY_HOST`
 - `PROXMOX_BMC_ADDRESSES`
 - `PROXMOX_IP_ADDRESSES`
