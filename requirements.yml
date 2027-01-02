@@ -11,20 +11,10 @@ collections:
     type: git
     version: v0
 
-  # The mailpit_docker and nautobot roles.
+  # The mailpit_docker role.
   - name: https://github.com/jpe-ansible/ansible-collection-apps.git
     type: git
     version: v0
-
-  # The server layer of the nautobot role, and the synchronization with Nautobot.
-  - name: https://github.com/jpe-ansible/ansible-nautobot.git
-    type: git
-    version: v0
-
-  # A dependency of ansible-nautobot, from its source repository.
-  - name: https://github.com/nautobot/nautobot-ansible.git
-    type: git
-    version: c2f1e67799a6240907a85456aabefc5b0135090d # v6.3.1
 
   # Roles of the guest baseline.
   - name: https://github.com/jpe-ansible/ansible-collection-observability.git
